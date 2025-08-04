@@ -1,0 +1,301 @@
+import React, { useState, useEffect } from "react";
+
+
+
+const SEMESTRES = {
+
+  "Primer Semestre": [
+
+    "Biología",
+
+    "Epistemologia de la Edu Fis, Rec, el Dep y la Act Fis",
+
+    "Gimnasia",
+
+    "Actividad física para la salud",
+
+    "Capacidades Coordinativas",
+
+    "Fundamentos del Ocio y la Recreación",
+
+    "Educación y Pedagogía: Historia, teorías y procesos 1",
+
+    "Razonamieto Logico 1",
+
+    "Textos y Discursos 1",
+
+  ],
+
+  "Segundo Semestre": [
+
+    "Morfofisiología",
+
+    "Atletismo",
+
+    "Baloncesto",
+
+    "Habilidades Rítmicas y expresión corporal",
+
+    "Ocio y Recreación Escolar",
+
+    "Culturas y Aprendizajes",
+
+    "Educación y Pedagogía: Historia, teorías y procesos 2",
+
+    "Razonamiento Lógico 2",
+
+    "Textos y Discursos 2",
+
+  ],
+
+  "Tercer Semestre": [
+
+    "Primeros Auxilios",
+
+    "Motricidad",
+
+    "Psicología de la Actividad Física y el Deporte",
+
+    "Fútbol",
+
+    "Folclor",
+
+    "Ocio y Recreación Comunitaria y Empresarial",
+
+    "Cto Pedagógico y Didáctico del Contenido",
+
+    "Constitución Politica",
+
+    "Razonamiento Lógico 3",
+
+    "Textos y Discursos 3",
+
+  ],
+
+  "Cuarto Semestre": [
+
+    "Medicina Deportiva",
+
+    "Alim, Nutrición y Actividad Física",
+
+    "Crecimiento y Desarrollo",
+
+    "Actividades Acuaticas I",
+
+    "Voleibol",
+
+    "Deportes Alternativos 1",
+
+    "Didáctica de la Recreación",
+
+  ],
+
+  "Quinto Semestre": [
+
+    "Biomecánica",
+
+    "Actividades Acuaticas 2",
+
+    "Teoría y Metodología del Entrenamiento Deportivo",
+
+    "Fitness",
+
+    "Deportes Alternativos 2",
+
+    "Práctica Básica en Recreación",
+
+    "Didactica del Deporte",
+
+    "INFORMÁTICA",
+
+  ],
+
+  "Sexto Semestre": [
+
+    "Edu Física Para Personas Con Discapacidad",
+
+    "Fundamentos de Investigación",
+
+    "Triatlón",
+
+    "Procesos de Formación del Deportista",
+
+    "Actividad Física Adaptada",
+
+    "Actividades Físicas en la Naturaleza",
+
+    "Didáctica de la Educación Física",
+
+    "Evaluación de Procesos Educativos y de Aprendizajes",
+
+  ],
+
+  "Séptimo Semestre": [
+
+    "Traumatología en la Actividad Física y el Deporte",
+
+    "Investigación Cuantitativa",
+
+    "Práctica Básica en Deportes",
+
+    "Gestión y Administración Deportiva",
+
+    "Teoría y Práctica Curricular",
+
+  ],
+
+  "Octavo Semestre": [
+
+    "Investigación Cualitativa",
+
+    "Práctica Básica en Actividad Física",
+
+    "Roles y Desempeños del Maestro",
+
+    "Seminario de Práctica Pedagógica e Investigativa",
+
+    "Fundamentos de Genero, interseccionalidad y enfoque de derechos",
+
+  ],
+
+  "Noveno Semestre": [
+
+    "Practica Docente 1",
+
+    "Ingles",
+
+  ],
+
+  "Décimo Semestre": [
+
+    "Práctica Docente 2",
+
+  ],
+
+  "Profundizaciones": [
+
+    "Actividad Física Para la Promoción de la Salud y la Prevención de la Enfermedad",
+
+    "Control Biomédico del Ejercicio y Deporte",
+
+    "Técnica y Táctica del Voleibol",
+
+    "Currículo en Educación Física",
+
+    "Evaluación del Aprendizaje",
+
+    "Actividad Física Adaptada para Personas con Discapacidad",
+
+    "Acondicionamiento Físico y Fitness",
+
+    "Planificación del Entrenamiento Deportivo",
+
+  ],
+
+};
+
+
+
+const getStoredState = () => {
+
+  const stored = localStorage.getItem("materias_estado");
+
+  return stored ? JSON.parse(stored) : {};
+
+};
+
+
+
+const App = () => {
+
+  const [estadoMaterias, setEstadoMaterias] = useState(getStoredState);
+
+
+
+  const alternarEstado = (materia) => {
+
+    const nuevoEstado = { ...estadoMaterias };
+
+    const actual = nuevoEstado[materia] || "";
+
+    if (actual === "") nuevoEstado[materia] = "cursando";
+
+    else if (actual === "cursando") nuevoEstado[materia] = "aprobado";
+
+    else nuevoEstado[materia] = "";
+
+    setEstadoMaterias(nuevoEstado);
+
+    localStorage.setItem("materias_estado", JSON.stringify(nuevoEstado));
+
+  };
+
+
+
+  return (
+
+    <div className="p-4 bg-pink-50 min-h-screen">
+
+      <h1 className="text-2xl Font-bold text-purple-700 mb-4">
+
+        Licenciatura en Educación Física, Recreación y Deporte
+
+      </h1>
+
+      {Object.entries(SEMESTRES).map(([semestre, materias]) => (
+
+        <div key={semestre} className="mb-6">
+
+          <h2 className="text-xl Font-semibold text-pink-600 mb-2">
+
+            {semestre}
+
+          </h2>
+
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
+
+            {materias.map((materia) => {
+
+              const estado = estadoMaterias[materia] || "";
+
+              let color = "bg-white";
+
+              if (estado === "cursando") color = "bg-yellow-200";
+
+              else if (estado === "aprobado") color = "bg-green-200";
+
+              return (
+
+                <li
+
+                  key={materia}
+
+                  className={p-2 border rounded cursor-pointer ${color}}
+
+                  onClick={() => alternarEstado(materia)}
+
+                >
+
+                  {materia} {estado && (${estado})}
+
+                </li>
+
+              );
+
+            })}
+
+          </ul>
+
+        </div>
+
+      ))}
+
+    </div>
+
+  );
+
+};
+
+
+
+export default App;
